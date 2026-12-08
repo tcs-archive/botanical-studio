@@ -1,252 +1,181 @@
 <!DOCTYPE html>
-<html lang="fr" data-theme="dark">
+<html lang="fr">
+
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TC·S — Botanical Studio | The Color Archive</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Botanical Studio — The Color Archive</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="#" class="brand">
-        <span class="monogram">TC·S</span>
-        <div class="brand-text">
-          <h1>Botanical Studio</h1>
-          <p data-i18n="tagline">The Color Archive — Collecting colors, one mood at a time</p>
-        </div>
-      </a>
+    <div class="ambient-glow"></div>
 
-      <nav class="main-nav">
-        <a href="#archive" data-i18n="navArchive">Archive</a>
-        <a href="#studio-lab" data-i18n="navStudio">Studio & Lab</a>
-        <a href="#my-palettes" data-i18n="navSaved">Mes Palettes (<span id="saved-count">0</span>)</a>
-        <a href="#about" data-i18n="navAbout">À propos</a>
-      </nav>
-
-      <div class="header-controls">
-        <div class="lang-switch" role="group" aria-label="Language selector">
-          <button type="button" class="lang-btn active" data-lang="fr">FR</button>
-          <button type="button" class="lang-btn" data-lang="en">EN</button>
-          <button type="button" class="lang-btn" data-lang="es">ES</button>
-        </div>
-        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Changer de thème">
-          <span id="theme-icon">☀</span>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <main>
-    <!-- HERO -->
-    <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <span class="eyebrow" data-i18n="heroEyebrow">CURATED COLOR ARCHIVE</span>
-          <h2 data-i18n="heroTitle">Des harmonies botaniques pensées pour vos projets créatifs.</h2>
-          <p data-i18n="heroDesc">
-            Explorez des nuanciers inspirés par les fleurs sombres, les terres minérales et la lumière naturelle. Copiez les codes HEX, RGB ou CMYK en un clic, composez vos propres palettes ou extrayez les teintes de vos images.
-          </p>
-          <div class="hero-actions">
-            <a href="#archive" class="btn btn-primary" data-i18n="heroCtaPrimary">Explorer l'archive</a>
-            <a href="#studio-lab" class="btn btn-secondary" data-i18n="heroCtaSecondary">Créer une palette</a>
-          </div>
-        </div>
-        <div class="hero-featured" id="hero-featured-card"></div>
-      </div>
-    </section>
-
-    <!-- ARCHIVE & MOODBOARDS -->
-    <section id="archive" class="section">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <span class="eyebrow" data-i18n="archiveEyebrow">COLLECTIONS & MOODBOARDS</span>
-            <h2 data-i18n="archiveTitle">L'Archive Chromatique</h2>
-          </div>
-          <div class="search-box">
-            <input type="search" id="search-input" placeholder="Rechercher une ambiance, couleur, code HEX..." data-i18n-placeholder="searchPlaceholder" />
-          </div>
-        </div>
-
-        <div class="filter-bar" id="category-tabs">
-          <button class="tab-btn active" data-cat="all" data-i18n="catAll">Toutes</button>
-          <button class="tab-btn" data-cat="nocturne" data-i18n="catNocturne">Nocturne & Prune</button>
-          <button class="tab-btn" data-cat="terracotta" data-i18n="catTerracotta">Terre & Solaire</button>
-          <button class="tab-btn" data-cat="floral" data-i18n="catFloral">Floral & Doux</button>
-          <button class="tab-btn" data-cat="mineral" data-i18n="catMineral">Minéral & Forêt</button>
-        </div>
-
-        <div class="palettes-grid" id="palettes-grid"></div>
-      </div>
-    </section>
-
-    <!-- STUDIO LAB : GÉNÉRATEUR + EXTRACTEUR + CONTRASTE -->
-    <section id="studio-lab" class="section section-alt">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <span class="eyebrow" data-i18n="studioEyebrow">ATELIER INTERACTIF</span>
-            <h2 data-i18n="studioTitle">Composez, extrayez et testez vos couleurs</h2>
-          </div>
-        </div>
-
-        <div class="studio-grid">
-          <!-- 1. GÉNÉRATEUR & CRÉATEUR SUR MESURE -->
-          <div class="studio-card">
-            <div class="card-top">
-              <h3 data-i18n="genTitle">Générateur & Éditeur sur mesure</h3>
-              <div class="count-pills">
-                <button type="button" class="mini-btn active" data-swatch-count="4">4</button>
-                <button type="button" class="mini-btn" data-swatch-count="5">5</button>
-                <button type="button" class="mini-btn" data-swatch-count="6">6</button>
-              </div>
+    <header class="navbar">
+        <div class="brand">
+            <span class="monogram">TC·S</span>
+            <div>
+                <p class="logo">BOTANICAL STUDIO</p>
+                <p class="subtitle" data-i18n="tagline">The Color Archive — One mood at a time</p>
             </div>
-            <p class="muted" data-i18n="genDesc">Verrouillez (🔒) une nuance que vous aimez, cliquez sur une couleur pour l'ajuster, puis régénérez le reste.</p>
+        </div>
 
-            <div class="custom-swatches" id="custom-swatches"></div>
+        <nav class="nav-links">
+            <a href="#collections" data-i18n="nav_collections">Collections</a>
+            <a href="#harmonies" data-i18n="nav_harmonies">Labo</a>
+            <a href="#atelier" data-i18n="nav_generator">Générateur</a>
+        </nav>
 
-            <div class="custom-form">
-              <input type="text" id="custom-palette-name" placeholder="Nom de votre palette (ex: Velvet Dusk)" data-i18n-placeholder="customNamePlaceholder" />
-              <div class="btn-row">
-                <button type="button" id="generate-btn" class="btn btn-secondary" data-i18n="btnGenerate">Nouvelle harmonie</button>
-                <button type="button" id="save-custom-btn" class="btn btn-primary" data-i18n="btnSavePalette">Enregistrer</button>
-                <button type="button" id="share-custom-btn" class="btn btn-ghost" data-i18n="btnShareLink">Copier le lien</button>
-              </div>
+        <div class="lang-switcher">
+            <span class="lang-badge" id="lang-auto-badge" title="Auto-detected">AUTO</span>
+            <select id="lang-select" aria-label="Language selector">
+                <option value="en">EN</option>
+                <option value="fr">FR</option>
+                <option value="es">ES</option>
+            </select>
+        </div>
+    </header>
+
+    <main>
+        <!-- HERO -->
+        <section class="hero">
+            <p class="eyebrow" data-i18n="eyebrow">VISUAL ARCHIVE &amp; COLOR PALETTES</p>
+            <h1 data-i18n-html="hero_title">Say it with <em>flowers</em> &amp; pigment.</h1>
+            <p class="description" data-i18n="hero_desc">
+                Explore curated palettes inspired by botanical moods, deep shadows, warm earth, and soft petals. Click any code to copy or export your pin-ready card.
+            </p>
+            <div class="hero-actions">
+                <a href="#collections" class="btn-primary" data-i18n="cta_explore">Explore palettes</a>
+                <button id="hero-random-btn" class="btn-secondary" data-i18n="cta_generate">✦ Random palette</button>
             </div>
-          </div>
+        </section>
 
-          <!-- 2. EXTRACTEUR D'IMAGE + TEST DE CONTRASTE -->
-          <div class="studio-side">
-            <div class="studio-card">
-              <h3 data-i18n="extractTitle">Extraire d'une image de référence</h3>
-              <p class="muted" data-i18n="extractDesc">Importez une photo ou une épingle Pinterest pour en extraire automatiquement 5 couleurs.</p>
-              <label class="upload-zone" for="image-upload">
-                <input type="file" id="image-upload" accept="image/*" hidden />
-                <span data-i18n="uploadLabel">+ Choisir une image (JPG, PNG, WebP)</span>
-              </label>
-              <div class="extract-preview" id="extract-preview" hidden>
-                <img id="preview-img" alt="Aperçu importé" />
-                <div class="extracted-row" id="extracted-swatches"></div>
-                <button type="button" id="send-to-editor-btn" class="btn btn-secondary btn-sm" data-i18n="btnLoadToEditor">Charger dans l'éditeur</button>
-              </div>
-              <canvas id="extract-canvas" hidden></canvas>
+        <!-- COLLECTIONS & FILTRES -->
+        <section id="collections" class="studio-section">
+            <div class="section-header">
+                <div>
+                    <p class="eyebrow" data-i18n="archive_eyebrow">CURATED ARCHIVE</p>
+                    <h2 id="palette-title">No. 01 — Nocturne Botanique</h2>
+                </div>
+
+                <!-- Filtres de mood + Favoris -->
+                <div class="filter-pills" id="mood-filters">
+                    <button class="pill-btn active" data-mood="all" data-i18n="filter_all">All</button>
+                    <button class="pill-btn" data-mood="botanical" data-i18n="filter_botanical">Botanical &amp; Night</button>
+                    <button class="pill-btn" data-mood="earthy" data-i18n="filter_earthy">Earth &amp; Forest</button>
+                    <button class="pill-btn" data-mood="floral" data-i18n="filter_floral">Floral &amp; Blush</button>
+                    <button class="pill-btn" data-mood="vibrant" data-i18n="filter_vibrant">Sunset &amp; Neon</button>
+                    <button class="pill-btn" data-mood="favorites" id="fav-filter-btn">♡ <span data-i18n="filter_favs">Favorites</span> (<span id="fav-count">0</span>)</button>
+                </div>
             </div>
 
-            <div class="studio-card">
-              <h3 data-i18n="contrastTitle">Laboratoire de Contraste</h3>
-              <div class="contrast-controls">
-                <label>
-                  <span data-i18n="bgLabel">Fond</span>
-                  <input type="color" id="contrast-bg" value="#1E1426" />
-                </label>
-                <label>
-                  <span data-i18n="textLabel">Texte</span>
-                  <input type="color" id="contrast-fg" value="#F4EDF8" />
-                </label>
-                <button type="button" id="swap-contrast-btn" class="mini-btn" title="Inverser">⇄</button>
-              </div>
-              <div class="contrast-box" id="contrast-box">
-                <span class="contrast-badge" id="contrast-score">AAA · 13.8:1</span>
-                <p class="contrast-sample-title">Botanical Editorial</p>
-                <p class="contrast-sample-text" data-i18n="contrastSample">Aperçu de lisibilité pour vos titres, cartes et interfaces.</p>
-              </div>
+            <!-- Barre de sélection des collections + Recherche -->
+            <div class="archive-controls">
+                <div class="collection-selector-wrap">
+                    <label for="collection-select" class="sr-only">Collection</label>
+                    <select id="collection-select" class="styled-select"></select>
+                    <button id="fav-toggle-btn" class="btn-outline icon-btn" title="Favorite">♡</button>
+                </div>
+
+                <div class="search-box">
+                    <input type="text" id="color-search" placeholder="Search color or #HEX..." data-i18n-placeholder="search_placeholder">
+                    <div id="search-results" class="search-results hidden"></div>
+                </div>
             </div>
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- MES PALETTES SAUVEGARDÉES (LOCALSTORAGE) -->
-    <section id="my-palettes" class="section">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <span class="eyebrow" data-i18n="savedEyebrow">ESPACE PERSONNEL LOCAL</span>
-            <h2 data-i18n="savedTitle">Mes Palettes Enregistrées</h2>
-            <p class="muted" data-i18n="savedSubtitle">Vos créations et favoris sont conservés directement dans ce navigateur, sans compte requis.</p>
-          </div>
-          <div class="btn-row">
-            <button type="button" id="export-json-btn" class="btn btn-ghost btn-sm" data-i18n="btnExportBackup">Sauvegarde (.json)</button>
-            <label class="btn btn-ghost btn-sm" for="import-json-input">
-              <span data-i18n="btnImportBackup">Importer (.json)</span>
-              <input type="file" id="import-json-input" accept=".json" hidden />
-            </label>
-          </div>
-        </div>
+            <p id="palette-mood" class="palette-story"></p>
 
-        <div class="palettes-grid" id="saved-grid"></div>
-      </div>
-    </section>
+            <!-- Grille des couleurs -->
+            <div class="color-grid" id="color-grid"></div>
 
-    <!-- SECTION ABOUT & RÉSEAUX -->
-    <section id="about" class="section section-alt">
-      <div class="container about-grid">
-        <div class="about-bio">
-          <span class="eyebrow" data-i18n="aboutEyebrow">À PROPOS DU STUDIO</span>
-          <h2>TC·S — The Color Archive</h2>
-          <p data-i18n="aboutP1">
-            Botanical Studio est né d'une passion pour l'observation des couleurs naturelles : la profondeur d'un pétale nocturne, la chaleur de la terre cuite après la pluie, ou la douceur poudrée d'une sauge séchée.
-          </p>
-          <p data-i18n="aboutP2">
-            Chaque palette de l'archive est composée manuellement à partir de photographies de référence, puis accompagnée de repères pratiques (dominante, accent, support) pour aider graphistes, décorateurs, créateurs de contenu et amoureux de design à bâtir des univers cohérents.
-          </p>
-          <div class="social-links">
-            <a href="https://www.pinterest.com/tcsis_s/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-              Pinterest · @tcsis_s
-            </a>
-            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-              Instagram · @tcsis_s
-            </a>
-          </div>
-        </div>
+            <!-- Barre d'actions -->
+            <div class="palette-toolbar">
+                <div class="toolbar-info">
+                    <span data-i18n-html="toolbar_tip">💡 Tip: click <strong>HEX</strong>, <strong>RGB</strong> or <strong>CMYK</strong> to copy instantly.</span>
+                </div>
+                <div class="toolbar-buttons">
+                    <button id="copy-all-btn" class="btn-outline" data-i18n="copy_all">Copy all HEX</button>
+                    <button id="download-png-btn" class="btn-primary" data-i18n="download_png">↓ Download Card (PNG)</button>
+                </div>
+            </div>
+        </section>
 
-        <div class="about-guide-card">
-          <h3 data-i18n="guideTitle">Comment utiliser une palette (Règle 60 · 30 · 10)</h3>
-          <ul class="guide-list">
-            <li>
-              <strong data-i18n="guideRule1Title">60 % — Teinte dominante :</strong>
-              <span data-i18n="guideRule1Desc">La couleur la plus calme ou profonde (fond, mur, arrière-plan éditorial) qui pose l'atmosphère.</span>
-            </li>
-            <li>
-              <strong data-i18n="guideRule2Title">30 % — Teinte secondaire :</strong>
-              <span data-i18n="guideRule2Desc">Une nuance intermédiaire qui structure les cartes, textiles, typographies ou blocs visuels.</span>
-            </li>
-            <li>
-              <strong data-i18n="guideRule3Title">10 % — Accent botanique :</strong>
-              <span data-i18n="guideRule3Desc">La couleur la plus vibrante ou lumineuse, réservée aux détails clés, boutons et points focaux.</span>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </section>
-  </main>
+        <!-- LABORATOIRE D'ASSOCIATIONS & CONTRASTE -->
+        <section id="harmonies" class="studio-section">
+            <div class="section-header">
+                <div>
+                    <p class="eyebrow" data-i18n="lab_eyebrow">LIVE PLAYGROUND</p>
+                    <h2 data-i18n="lab_title">Combinations &amp; Contrast Lab</h2>
+                </div>
+            </div>
 
-  <!-- MODALE DÉTAIL PALETTE & MOODBOARD -->
-  <div class="modal-backdrop" id="palette-modal" hidden>
-    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-      <button type="button" class="modal-close" id="modal-close" aria-label="Fermer">✕</button>
-      <div id="modal-content"></div>
-    </div>
-  </div>
+            <div class="preview-layout">
+                <div class="editorial-mockup" id="editorial-mockup">
+                    <div class="mockup-top">
+                        <div class="mockup-badge" id="mockup-badge">COLLECTION 01</div>
+                        <span class="contrast-pill" id="contrast-badge">Contrast 4.5:1</span>
+                    </div>
+                    <div>
+                        <h3 id="mockup-title" data-i18n="mockup_title">The art of pairing</h3>
+                        <p id="mockup-text" data-i18n="mockup_text">
+                            Test background and text combinations directly from the active palette to check visual balance and readability.
+                        </p>
+                    </div>
+                    <div class="mockup-controls">
+                        <div>
+                            <span class="mini-label" data-i18n="bg_pick">BG:</span>
+                            <span id="bg-swatches" class="swatch-row"></span>
+                        </div>
+                        <div>
+                            <span class="mini-label" data-i18n="txt_pick">Text:</span>
+                            <span id="txt-swatches" class="swatch-row"></span>
+                        </div>
+                    </div>
+                </div>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <p>© 2026 <strong>TC·S — Botanical Studio</strong> · The Color Archive</p>
-      <div class="footer-links">
-        <a href="https://www.pinterest.com/tcsis_s/" target="_blank" rel="noopener noreferrer">Pinterest</a>
-        <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a>
-        <a href="#about" data-i18n="navAbout">À propos</a>
-      </div>
-    </div>
-  </footer>
+                <div class="ratios-card">
+                    <h3 data-i18n="ratios_title">Recommended Proportions</h3>
+                    <p class="ratios-desc" data-i18n="ratios_desc">Suggested visual weight for balanced design compositions:</p>
+                    <div class="ratio-bars" id="ratio-bars"></div>
+                </div>
+            </div>
+        </section>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <canvas id="export-canvas" width="1080" height="1350" hidden></canvas>
+        <!-- GÉNÉRATEUR ALÉATOIRE -->
+        <section id="atelier" class="studio-section atelier-box">
+            <div class="atelier-content">
+                <p class="eyebrow" data-i18n="gen_eyebrow">COLOR GENERATOR</p>
+                <h2 data-i18n="gen_title">Spontaneous Mood Atelier</h2>
+                <p class="description" data-i18n="gen_desc">
+                    Generate a fresh harmonious palette anytime (or press <strong>Space</strong>).
+                </p>
+                <div class="generator-controls">
+                    <select id="mood-select" class="styled-select">
+                        <option value="botanical" data-i18n="gen_opt_botanical">Mood: Velvet &amp; Nocturne</option>
+                        <option value="floral" data-i18n="gen_opt_floral">Mood: Petals &amp; Soft Blush</option>
+                        <option value="earthy" data-i18n="gen_opt_earthy">Mood: Earth &amp; Wild Sage</option>
+                        <option value="vibrant" data-i18n="gen_opt_vibrant">Mood: Sunset &amp; Neon</option>
+                    </select>
+                    <button id="generate-btn" class="btn-primary" data-i18n="gen_btn">✦ Generate palette</button>
+                </div>
+            </div>
+        </section>
+    </main>
 
-  <script src="script.js"></script>
+    <footer>
+        <p class="footer-brand">TC·S — BOTANICAL STUDIO</p>
+        <p data-i18n="footer_sub">Curated colors &amp; visual moods • Collecting colors, one mood at a time © 2026</p>
+    </footer>
+
+    <div id="toast" class="toast">Copied!</div>
+    <canvas id="export-canvas" width="1200" height="1500" style="display: none;"></canvas>
+
+    <script src="script.js"></script>
 </body>
+
 </html>
