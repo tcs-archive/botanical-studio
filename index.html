@@ -1,181 +1,165 @@
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Botanical Studio — The Color Archive</title>
+    <meta name="description" content="Palettes de couleurs botaniques : copie HEX, RGB et CMYK, mise en situation, générateur et export PNG pour Pinterest.">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-    <div class="ambient-glow"></div>
 
-    <header class="navbar">
-        <div class="brand">
+    <!-- Fond vivant : prend les couleurs de la palette active -->
+    <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <header class="nav">
+        <a class="brand" href="#top" aria-label="Botanical Studio, accueil">
             <span class="monogram">TC·S</span>
-            <div>
-                <p class="logo">BOTANICAL STUDIO</p>
-                <p class="subtitle" data-i18n="tagline">The Color Archive — One mood at a time</p>
-            </div>
-        </div>
-
-        <nav class="nav-links">
-            <a href="#collections" data-i18n="nav_collections">Collections</a>
-            <a href="#harmonies" data-i18n="nav_harmonies">Labo</a>
-            <a href="#atelier" data-i18n="nav_generator">Générateur</a>
+            <span class="brand-text">Botanical <em>Studio</em></span>
+        </a>
+        <nav class="nav-links" aria-label="Navigation principale">
+            <a href="#studio">Collections</a>
+            <a href="#situation">En situation</a>
+            <a href="#lab">Laboratoire</a>
         </nav>
-
-        <div class="lang-switcher">
-            <span class="lang-badge" id="lang-auto-badge" title="Auto-detected">AUTO</span>
-            <select id="lang-select" aria-label="Language selector">
-                <option value="en">EN</option>
-                <option value="fr">FR</option>
-                <option value="es">ES</option>
-            </select>
-        </div>
+        <a class="nav-cta" href="https://www.pinterest.com/" target="_blank" rel="noopener">Pinterest ↗</a>
     </header>
 
-    <main>
+    <main id="top">
+
         <!-- HERO -->
         <section class="hero">
-            <p class="eyebrow" data-i18n="eyebrow">VISUAL ARCHIVE &amp; COLOR PALETTES</p>
-            <h1 data-i18n-html="hero_title">Say it with <em>flowers</em> &amp; pigment.</h1>
-            <p class="description" data-i18n="hero_desc">
-                Explore curated palettes inspired by botanical moods, deep shadows, warm earth, and soft petals. Click any code to copy or export your pin-ready card.
+            <p class="eyebrow">The Color Archive · Vol. 01</p>
+            <h1>Say it with <em>flowers</em><br>&amp; pigment.</h1>
+            <p class="lead">
+                Une archive de palettes botaniques. Clique sur une couleur pour copier son code,
+                découvre-la en situation, ou laisse le laboratoire t'en inventer une nouvelle.
             </p>
             <div class="hero-actions">
-                <a href="#collections" class="btn-primary" data-i18n="cta_explore">Explore palettes</a>
-                <button id="hero-random-btn" class="btn-secondary" data-i18n="cta_generate">✦ Random palette</button>
+                <a href="#studio" class="btn btn-primary">Explorer les collections</a>
+                <button type="button" class="btn btn-ghost" id="heroRandom">✦ Surprends-moi</button>
             </div>
+
+            <div class="arches" id="arches" aria-hidden="true"></div>
         </section>
 
-        <!-- COLLECTIONS & FILTRES -->
-        <section id="collections" class="studio-section">
-            <div class="section-header">
-                <div>
-                    <p class="eyebrow" data-i18n="archive_eyebrow">CURATED ARCHIVE</p>
-                    <h2 id="palette-title">No. 01 — Nocturne Botanique</h2>
-                </div>
+        <!-- COLLECTIONS -->
+        <section id="studio" class="section reveal">
+            <div class="section-head">
+                <p class="eyebrow">Collections curatées</p>
+                <h2 id="paletteTitle">Nocturne Botanique</h2>
+                <p class="story" id="paletteStory"></p>
+            </div>
 
-                <!-- Filtres de mood + Favoris -->
-                <div class="filter-pills" id="mood-filters">
-                    <button class="pill-btn active" data-mood="all" data-i18n="filter_all">All</button>
-                    <button class="pill-btn" data-mood="botanical" data-i18n="filter_botanical">Botanical &amp; Night</button>
-                    <button class="pill-btn" data-mood="earthy" data-i18n="filter_earthy">Earth &amp; Forest</button>
-                    <button class="pill-btn" data-mood="floral" data-i18n="filter_floral">Floral &amp; Blush</button>
-                    <button class="pill-btn" data-mood="vibrant" data-i18n="filter_vibrant">Sunset &amp; Neon</button>
-                    <button class="pill-btn" data-mood="favorites" id="fav-filter-btn">♡ <span data-i18n="filter_favs">Favorites</span> (<span id="fav-count">0</span>)</button>
+            <div class="collections" id="collectionList" role="tablist" aria-label="Choisir une collection"></div>
+
+            <div class="stage-bar">
+                <p class="tip">Clique sur un <strong>code</strong> pour le copier — ou sur la couleur pour copier le HEX.</p>
+                <div class="tools">
+                    <button type="button" class="btn btn-ghost btn-sm" data-act="copy" data-target="studio">Copier les HEX</button>
+                    <button type="button" class="btn btn-ghost btn-sm" data-act="css" data-target="studio">Copier en CSS</button>
+                    <button type="button" class="btn btn-ghost btn-sm" data-act="link" data-target="studio">Lien</button>
+                    <button type="button" class="btn btn-primary btn-sm" data-act="png" data-target="studio">↓ Image PNG</button>
                 </div>
             </div>
 
-            <!-- Barre de sélection des collections + Recherche -->
-            <div class="archive-controls">
-                <div class="collection-selector-wrap">
-                    <label for="collection-select" class="sr-only">Collection</label>
-                    <select id="collection-select" class="styled-select"></select>
-                    <button id="fav-toggle-btn" class="btn-outline icon-btn" title="Favorite">♡</button>
-                </div>
-
-                <div class="search-box">
-                    <input type="text" id="color-search" placeholder="Search color or #HEX..." data-i18n-placeholder="search_placeholder">
-                    <div id="search-results" class="search-results hidden"></div>
-                </div>
-            </div>
-
-            <p id="palette-mood" class="palette-story"></p>
-
-            <!-- Grille des couleurs -->
-            <div class="color-grid" id="color-grid"></div>
-
-            <!-- Barre d'actions -->
-            <div class="palette-toolbar">
-                <div class="toolbar-info">
-                    <span data-i18n-html="toolbar_tip">💡 Tip: click <strong>HEX</strong>, <strong>RGB</strong> or <strong>CMYK</strong> to copy instantly.</span>
-                </div>
-                <div class="toolbar-buttons">
-                    <button id="copy-all-btn" class="btn-outline" data-i18n="copy_all">Copy all HEX</button>
-                    <button id="download-png-btn" class="btn-primary" data-i18n="download_png">↓ Download Card (PNG)</button>
-                </div>
-            </div>
+            <div class="bands" id="bands"></div>
         </section>
 
-        <!-- LABORATOIRE D'ASSOCIATIONS & CONTRASTE -->
-        <section id="harmonies" class="studio-section">
-            <div class="section-header">
-                <div>
-                    <p class="eyebrow" data-i18n="lab_eyebrow">LIVE PLAYGROUND</p>
-                    <h2 data-i18n="lab_title">Combinations &amp; Contrast Lab</h2>
-                </div>
+        <!-- EN SITUATION -->
+        <section id="situation" class="section reveal">
+            <div class="section-head">
+                <p class="eyebrow">Mise en situation</p>
+                <h2>Voir la palette <em>vivre</em></h2>
+                <p class="story">Les rôles (fond, texte, accent) sont choisis automatiquement selon la luminosité de chaque couleur.</p>
             </div>
 
-            <div class="preview-layout">
-                <div class="editorial-mockup" id="editorial-mockup">
-                    <div class="mockup-top">
-                        <div class="mockup-badge" id="mockup-badge">COLLECTION 01</div>
-                        <span class="contrast-pill" id="contrast-badge">Contrast 4.5:1</span>
+            <div class="situation-grid" id="situationGrid">
+
+                <!-- Affiche -->
+                <figure class="poster mock" id="poster">
+                    <span class="poster-tag">BOTANICAL STUDIO · VOL. 01</span>
+                    <div class="flower" aria-hidden="true">
+                        <span style="--i:0"></span><span style="--i:1"></span><span style="--i:2"></span>
+                        <span style="--i:3"></span><span style="--i:4"></span><span style="--i:5"></span>
+                        <b></b>
                     </div>
-                    <div>
-                        <h3 id="mockup-title" data-i18n="mockup_title">The art of pairing</h3>
-                        <p id="mockup-text" data-i18n="mockup_text">
-                            Test background and text combinations directly from the active palette to check visual balance and readability.
-                        </p>
+                    <figcaption>
+                        <span class="poster-title">Say it with <em>flowers.</em></span>
+                        <span class="poster-sub">Collection <span id="posterName">Nocturne</span></span>
+                    </figcaption>
+                </figure>
+
+                <!-- Interface -->
+                <div class="uimock mock" id="uimock">
+                    <div class="ui-top">
+                        <span class="ui-dot"></span><span class="ui-dot"></span><span class="ui-dot"></span>
                     </div>
-                    <div class="mockup-controls">
-                        <div>
-                            <span class="mini-label" data-i18n="bg_pick">BG:</span>
-                            <span id="bg-swatches" class="swatch-row"></span>
-                        </div>
-                        <div>
-                            <span class="mini-label" data-i18n="txt_pick">Text:</span>
-                            <span id="txt-swatches" class="swatch-row"></span>
-                        </div>
-                    </div>
+                    <p class="ui-kicker">ATELIER</p>
+                    <h3>Un jardin dans ton écran</h3>
+                    <p class="ui-text">Une interface construite avec seulement cinq couleurs, du fond jusqu'au bouton.</p>
+                    <div class="ui-chips"><span>Pétales</span><span>Mousse</span><span>Velours</span></div>
+                    <button type="button" class="ui-btn" tabindex="-1">Découvrir</button>
                 </div>
 
-                <div class="ratios-card">
-                    <h3 data-i18n="ratios_title">Recommended Proportions</h3>
-                    <p class="ratios-desc" data-i18n="ratios_desc">Suggested visual weight for balanced design compositions:</p>
-                    <div class="ratio-bars" id="ratio-bars"></div>
+                <!-- Proportions -->
+                <div class="ratios">
+                    <h3>Proportions <em>conseillées</em></h3>
+                    <p class="ratios-desc">Comment répartir ces couleurs dans un design ou une illustration.</p>
+                    <div class="ratio-stack" id="ratioStack" role="img" aria-label="Répartition des couleurs"></div>
+                    <ul class="ratio-list" id="ratioList"></ul>
+                    <div class="contrast" id="contrast"></div>
                 </div>
+
             </div>
         </section>
 
-        <!-- GÉNÉRATEUR ALÉATOIRE -->
-        <section id="atelier" class="studio-section atelier-box">
-            <div class="atelier-content">
-                <p class="eyebrow" data-i18n="gen_eyebrow">COLOR GENERATOR</p>
-                <h2 data-i18n="gen_title">Spontaneous Mood Atelier</h2>
-                <p class="description" data-i18n="gen_desc">
-                    Generate a fresh harmonious palette anytime (or press <strong>Space</strong>).
-                </p>
-                <div class="generator-controls">
-                    <select id="mood-select" class="styled-select">
-                        <option value="botanical" data-i18n="gen_opt_botanical">Mood: Velvet &amp; Nocturne</option>
-                        <option value="floral" data-i18n="gen_opt_floral">Mood: Petals &amp; Soft Blush</option>
-                        <option value="earthy" data-i18n="gen_opt_earthy">Mood: Earth &amp; Wild Sage</option>
-                        <option value="vibrant" data-i18n="gen_opt_vibrant">Mood: Sunset &amp; Neon</option>
-                    </select>
-                    <button id="generate-btn" class="btn-primary" data-i18n="gen_btn">✦ Generate palette</button>
+        <!-- LABORATOIRE -->
+        <section id="lab" class="section reveal">
+            <div class="section-head">
+                <p class="eyebrow">Laboratoire chromatique</p>
+                <h2>Invente une <em>nouvelle</em> palette</h2>
+                <p class="story">Choisis une ambiance, verrouille les couleurs que tu aimes, puis relance.</p>
+            </div>
+
+            <div class="moods" id="moods" role="group" aria-label="Choisir une ambiance"></div>
+
+            <div class="stage-bar">
+                <button type="button" class="btn btn-primary" id="generateBtn">✦ Générer une palette</button>
+                <p class="tip"><kbd>Espace</kbd> pour relancer quand cette section est visible.</p>
+                <div class="tools">
+                    <button type="button" class="btn btn-ghost btn-sm" data-act="copy" data-target="lab">Copier les HEX</button>
+                    <button type="button" class="btn btn-ghost btn-sm" data-act="css" data-target="lab">Copier en CSS</button>
+                    <button type="button" class="btn btn-ghost btn-sm" data-act="link" data-target="lab">Lien</button>
+                    <button type="button" class="btn btn-ghost btn-sm" data-act="save" data-target="lab">♡ Sauvegarder</button>
+                    <button type="button" class="btn btn-primary btn-sm" data-act="png" data-target="lab">↓ Image PNG</button>
                 </div>
             </div>
+
+            <div class="bands" id="labBands"></div>
+
+            <div class="favs" id="favsBox" hidden>
+                <p class="eyebrow">Mes palettes sauvegardées</p>
+                <div class="fav-list" id="favList"></div>
+            </div>
         </section>
+
     </main>
 
     <footer>
         <p class="footer-brand">TC·S — BOTANICAL STUDIO</p>
-        <p data-i18n="footer_sub">Curated colors &amp; visual moods • Collecting colors, one mood at a time © 2026</p>
+        <p>Curated colors &amp; visual moods · Inspired by nature · © <span id="year">2026</span></p>
     </footer>
 
-    <div id="toast" class="toast">Copied!</div>
-    <canvas id="export-canvas" width="1200" height="1500" style="display: none;"></canvas>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <script src="script.js"></script>
 </body>
-
 </html>
