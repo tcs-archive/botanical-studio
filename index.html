@@ -1,333 +1,153 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr" data-theme="dark">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Botanical Studio — The Color Archive</title>
-    <meta name="description" content="Botanical color palettes: copy HEX, RGB and CMYK, build your own palette, extract colors from a photo and download beautiful palette cards.">
+    <meta name="description" content="Palettes de couleurs botaniques : copie HEX, RGB et CMYK, mise en situation, générateur et export PNG pour Pinterest.">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 
-    <script>try{var th=localStorage.getItem("bs-theme");if(th==="light"||th==="dark")document.documentElement.dataset.theme=th}catch(e){}</script>
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <!-- Fond vivant -->
+    <!-- Fond vivant : prend les couleurs de la palette active -->
     <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="grain" aria-hidden="true"></div>
 
-    <!-- ===== NAVIGATION ===== -->
     <header class="nav">
-        <a class="brand" href="#top" aria-label="Botanical Studio">
+        <a class="brand" href="#top" aria-label="Botanical Studio, accueil">
             <span class="monogram">TC·S</span>
             <span class="brand-text">Botanical <em>Studio</em></span>
         </a>
-
-        <nav class="nav-links" aria-label="Main">
-            <a href="#explore" data-i18n="nav.explore"></a>
-            <a href="#create" data-i18n="nav.create"></a>
-            <a href="#image" data-i18n="nav.image"></a>
-            <a href="#about" data-i18n="nav.about"></a>
+        <nav class="nav-links" aria-label="Navigation principale">
+            <a href="#studio">Collections</a>
+            <a href="#situation">En situation</a>
+            <a href="#lab">Laboratoire</a>
         </nav>
-
-        <div class="nav-tools">
-            <label class="lang">
-                <span class="sr-only" data-i18n="ui.language"></span>
-                <select id="langSelect" aria-label="Language"></select>
-            </label>
-            <button type="button" class="icon-btn" id="themeBtn" aria-label="Theme">
-                <span id="themeIcon" aria-hidden="true">☾</span>
-            </button>
-        </div>
+        <a class="nav-cta" href="https://www.pinterest.com/" target="_blank" rel="noopener">Pinterest ↗</a>
     </header>
 
     <main id="top">
 
-        <!-- ===== HERO ===== -->
+        <!-- HERO -->
         <section class="hero">
-            <p class="eyebrow" data-i18n="hero.eyebrow"></p>
-            <h1 data-i18n-html="hero.title"></h1>
-            <p class="lead" data-i18n="hero.lead"></p>
+            <p class="eyebrow">The Color Archive · Vol. 01</p>
+            <h1>Say it with <em>flowers</em><br>&amp; pigment.</h1>
+            <p class="lead">
+                Une archive de palettes botaniques. Clique sur une couleur pour copier son code,
+                découvre-la en situation, ou laisse le laboratoire t'en inventer une nouvelle.
+            </p>
             <div class="hero-actions">
-                <a href="#explore" class="btn btn-primary" data-i18n="hero.cta1"></a>
-                <a href="#create" class="btn btn-ghost" data-i18n="hero.cta2"></a>
-                <a href="#image" class="btn btn-ghost" data-i18n="hero.cta3"></a>
+                <a href="#studio" class="btn btn-primary">Explorer les collections</a>
+                <button type="button" class="btn btn-ghost" id="heroRandom">✦ Surprends-moi</button>
             </div>
+
             <div class="arches" id="arches" aria-hidden="true"></div>
         </section>
 
-        <!-- ===== EXPLORER ===== -->
-        <section id="explore" class="section reveal">
+        <!-- COLLECTIONS -->
+        <section id="studio" class="section reveal">
             <div class="section-head">
-                <p class="eyebrow" data-i18n="explore.eyebrow"></p>
-                <h2 id="paletteTitle"></h2>
+                <p class="eyebrow">Collections curatées</p>
+                <h2 id="paletteTitle">Nocturne Botanique</h2>
                 <p class="story" id="paletteStory"></p>
             </div>
 
-            <div class="searchbar">
-                <span class="sicon" aria-hidden="true">⌕</span>
-                <input type="search" id="collSearch" data-i18n-ph="explore.search" data-i18n-aria="explore.search" autocomplete="off">
-            </div>
-
-            <div class="collections" id="collectionList" role="tablist"></div>
-            <p class="empty" id="collEmpty" hidden></p>
+            <div class="collections" id="collectionList" role="tablist" aria-label="Choisir une collection"></div>
 
             <div class="stage-bar">
-                <p class="tip" data-i18n="explore.tip"></p>
+                <p class="tip">Clique sur un <strong>code</strong> pour le copier — ou sur la couleur pour copier le HEX.</p>
                 <div class="tools">
-                    <button type="button" class="btn btn-ghost btn-sm" data-act="copy" data-target="explore" data-i18n="act.copyHex"></button>
-                    <button type="button" class="btn btn-ghost btn-sm" data-act="css" data-target="explore" data-i18n="act.copyCss"></button>
-                    <button type="button" class="btn btn-ghost btn-sm" data-act="link" data-target="explore" data-i18n="act.link"></button>
-                    <button type="button" class="btn btn-ghost btn-sm" data-act="edit" data-target="explore" data-i18n="act.edit"></button>
-                    <button type="button" class="btn btn-primary btn-sm" data-act="card" data-target="explore" data-i18n="act.card"></button>
+                    <button type="button" class="btn btn-ghost btn-sm" data-act="copy" data-target="studio">Copier les HEX</button>
+                    <button type="button" class="btn btn-ghost btn-sm" data-act="css" data-target="studio">Copier en CSS</button>
+                    <button type="button" class="btn btn-ghost btn-sm" data-act="link" data-target="studio">Lien</button>
+                    <button type="button" class="btn btn-primary btn-sm" data-act="png" data-target="studio">↓ Image PNG</button>
                 </div>
             </div>
 
             <div class="bands" id="bands"></div>
+        </section>
 
-            <!-- En situation -->
-            <div class="subhead">
-                <p class="eyebrow" data-i18n="sit.eyebrow"></p>
-                <h3 class="h-lg" data-i18n-html="sit.title"></h3>
-                <p class="story" data-i18n="sit.sub"></p>
+        <!-- EN SITUATION -->
+        <section id="situation" class="section reveal">
+            <div class="section-head">
+                <p class="eyebrow">Mise en situation</p>
+                <h2>Voir la palette <em>vivre</em></h2>
+                <p class="story">Les rôles (fond, texte, accent) sont choisis automatiquement selon la luminosité de chaque couleur.</p>
             </div>
 
-            <div class="situation-grid">
+            <div class="situation-grid" id="situationGrid">
+
+                <!-- Affiche -->
                 <figure class="poster mock" id="poster">
-                    <span class="poster-tag" data-i18n="poster.tag"></span>
+                    <span class="poster-tag">BOTANICAL STUDIO · VOL. 01</span>
                     <div class="flower" aria-hidden="true">
                         <span style="--i:0"></span><span style="--i:1"></span><span style="--i:2"></span>
                         <span style="--i:3"></span><span style="--i:4"></span><span style="--i:5"></span>
                         <b></b>
                     </div>
                     <figcaption>
-                        <span class="poster-title" data-i18n-html="poster.title"></span>
-                        <span class="poster-sub"><span data-i18n="poster.coll"></span> <span id="posterName"></span></span>
+                        <span class="poster-title">Say it with <em>flowers.</em></span>
+                        <span class="poster-sub">Collection <span id="posterName">Nocturne</span></span>
                     </figcaption>
                 </figure>
 
+                <!-- Interface -->
                 <div class="uimock mock" id="uimock">
-                    <div class="ui-top"><span class="ui-dot"></span><span class="ui-dot"></span><span class="ui-dot"></span></div>
-                    <p class="ui-kicker" data-i18n="mock.kicker"></p>
-                    <h3 data-i18n="mock.title"></h3>
-                    <p class="ui-text" data-i18n="mock.text"></p>
-                    <div class="ui-chips"><span data-i18n="mock.c1"></span><span data-i18n="mock.c2"></span><span data-i18n="mock.c3"></span></div>
-                    <button type="button" class="ui-btn" tabindex="-1" data-i18n="mock.btn"></button>
+                    <div class="ui-top">
+                        <span class="ui-dot"></span><span class="ui-dot"></span><span class="ui-dot"></span>
+                    </div>
+                    <p class="ui-kicker">ATELIER</p>
+                    <h3>Un jardin dans ton écran</h3>
+                    <p class="ui-text">Une interface construite avec seulement cinq couleurs, du fond jusqu'au bouton.</p>
+                    <div class="ui-chips"><span>Pétales</span><span>Mousse</span><span>Velours</span></div>
+                    <button type="button" class="ui-btn" tabindex="-1">Découvrir</button>
                 </div>
 
+                <!-- Proportions -->
                 <div class="ratios">
-                    <h3 data-i18n-html="ratio.title"></h3>
-                    <p class="ratios-desc" data-i18n="ratio.desc"></p>
-                    <div class="ratio-stack" id="ratioStack" role="img"></div>
+                    <h3>Proportions <em>conseillées</em></h3>
+                    <p class="ratios-desc">Comment répartir ces couleurs dans un design ou une illustration.</p>
+                    <div class="ratio-stack" id="ratioStack" role="img" aria-label="Répartition des couleurs"></div>
                     <ul class="ratio-list" id="ratioList"></ul>
                     <div class="contrast" id="contrast"></div>
                 </div>
+
             </div>
         </section>
 
-        <!-- ===== CRÉER ===== -->
-        <section id="create" class="section reveal">
+        <!-- LABORATOIRE -->
+        <section id="lab" class="section reveal">
             <div class="section-head">
-                <p class="eyebrow" data-i18n="create.eyebrow"></p>
-                <h2 data-i18n-html="create.title"></h2>
-                <p class="story" data-i18n="create.sub"></p>
+                <p class="eyebrow">Laboratoire chromatique</p>
+                <h2>Invente une <em>nouvelle</em> palette</h2>
+                <p class="story">Choisis une ambiance, verrouille les couleurs que tu aimes, puis relance.</p>
             </div>
 
-            <div class="panel toolbox">
-                <div class="tool-row">
-                    <button type="button" class="btn btn-primary" id="generateBtn" data-i18n="create.generate"></button>
-                    <div class="chips" id="moods" role="group"></div>
-                </div>
-                <div class="tool-row">
-                    <span class="tool-label" data-i18n="create.harmony"></span>
-                    <label class="color-input">
-                        <input type="color" id="harmBase" value="#833EA6" aria-label="Base color">
-                    </label>
-                    <select id="harmType" class="select" aria-label="Harmony"></select>
-                    <button type="button" class="btn btn-ghost btn-sm" id="harmBuild" data-i18n="create.build"></button>
-                </div>
-            </div>
+            <div class="moods" id="moods" role="group" aria-label="Choisir une ambiance"></div>
 
             <div class="stage-bar">
+                <button type="button" class="btn btn-primary" id="generateBtn">✦ Générer une palette</button>
+                <p class="tip"><kbd>Espace</kbd> pour relancer quand cette section est visible.</p>
                 <div class="tools">
-                    <button type="button" class="btn btn-ghost btn-sm" id="undoBtn" data-i18n="create.undo"></button>
-                    <button type="button" class="btn btn-ghost btn-sm" id="redoBtn" data-i18n="create.redo"></button>
-                    <button type="button" class="btn btn-ghost btn-sm" id="resetBtn" data-i18n="create.reset"></button>
-                    <button type="button" class="btn btn-ghost btn-sm" id="addBtn" data-i18n="create.add"></button>
-                </div>
-                <div class="tools">
-                    <button type="button" class="btn btn-ghost btn-sm" data-act="copy" data-target="create" data-i18n="act.copyHex"></button>
-                    <button type="button" class="btn btn-ghost btn-sm" data-act="css" data-target="create" data-i18n="act.copyCss"></button>
-                    <button type="button" class="btn btn-ghost btn-sm" data-act="link" data-target="create" data-i18n="act.link"></button>
-                    <button type="button" class="btn btn-ghost btn-sm" data-act="save" data-target="create" data-i18n="act.save"></button>
-                    <button type="button" class="btn btn-primary btn-sm" data-act="card" data-target="create" data-i18n="act.card"></button>
+                    <button type="button" class="btn btn-ghost btn-sm" data-act="copy" data-target="lab">Copier les HEX</button>
+                    <button type="button" class="btn btn-ghost btn-sm" data-act="css" data-target="lab">Copier en CSS</button>
+                    <button type="button" class="btn btn-ghost btn-sm" data-act="link" data-target="lab">Lien</button>
+                    <button type="button" class="btn btn-ghost btn-sm" data-act="save" data-target="lab">♡ Sauvegarder</button>
+                    <button type="button" class="btn btn-primary btn-sm" data-act="png" data-target="lab">↓ Image PNG</button>
                 </div>
             </div>
-            <p class="tip center" data-i18n="create.tip"></p>
 
-            <div class="bands" id="buildBands"></div>
-
-            <div class="two-col">
-                <!-- Éditeur d'une couleur -->
-                <div class="panel editor" id="editor">
-                    <h3 data-i18n="edit.title"></h3>
-                    <p class="empty" id="editorEmpty" data-i18n="edit.empty"></p>
-
-                    <div id="editorBody" hidden>
-                        <div class="editor-top">
-                            <span class="editor-swatch" id="edSwatch"></span>
-                            <div class="editor-id">
-                                <b id="edName"></b>
-                                <div class="hexrow">
-                                    <label for="edHex" data-i18n="edit.hex"></label>
-                                    <input type="text" id="edHex" maxlength="7" spellcheck="false" autocomplete="off">
-                                    <label class="picker" title="Color picker">
-                                        <input type="color" id="edPicker" aria-label="Color picker">
-                                    </label>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="slider"><label for="edHue"><span data-i18n="edit.hue"></span><output id="edHueOut"></output></label>
-                            <input type="range" id="edHue" min="0" max="360" step="1" class="track-hue"></div>
-                        <div class="slider"><label for="edSat"><span data-i18n="edit.sat"></span><output id="edSatOut"></output></label>
-                            <input type="range" id="edSat" min="0" max="100" step="1" class="track-sat"></div>
-                        <div class="slider"><label for="edLight"><span data-i18n="edit.light"></span><output id="edLightOut"></output></label>
-                            <input type="range" id="edLight" min="0" max="100" step="1" class="track-light"></div>
-
-                        <div class="editor-btns">
-                            <button type="button" class="btn btn-ghost btn-sm" id="edLeft" data-i18n="edit.left"></button>
-                            <button type="button" class="btn btn-ghost btn-sm" id="edRight" data-i18n="edit.right"></button>
-                            <button type="button" class="btn btn-ghost btn-sm danger" id="edRemove" data-i18n="edit.remove"></button>
-                        </div>
-                    </div>
-
-                    <div class="adjust">
-                        <p class="tool-label" data-i18n="adj.title"></p>
-                        <div class="chips">
-                            <button type="button" class="chip" data-adj="lighter" data-i18n="adj.lighter"></button>
-                            <button type="button" class="chip" data-adj="darker" data-i18n="adj.darker"></button>
-                            <button type="button" class="chip" data-adj="vivid" data-i18n="adj.vivid"></button>
-                            <button type="button" class="chip" data-adj="soft" data-i18n="adj.soft"></button>
-                            <button type="button" class="chip" data-adj="warm" data-i18n="adj.warm"></button>
-                            <button type="button" class="chip" data-adj="cool" data-i18n="adj.cool"></button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Bibliothèque -->
-                <div class="panel library" id="library">
-                    <div class="lib-head">
-                        <h3 data-i18n="lib.title"></h3>
-                        <span class="count" id="libCount"></span>
-                    </div>
-                    <div class="searchbar small">
-                        <span class="sicon" aria-hidden="true">⌕</span>
-                        <input type="search" id="libSearch" data-i18n-ph="lib.search" data-i18n-aria="lib.search" autocomplete="off" spellcheck="false">
-                    </div>
-                    <div class="chips" id="famChips" role="group"></div>
-                    <div class="lib-grid" id="libGrid"></div>
-                </div>
-            </div>
+            <div class="bands" id="labBands"></div>
 
             <div class="favs" id="favsBox" hidden>
-                <p class="eyebrow" data-i18n="favs.title"></p>
+                <p class="eyebrow">Mes palettes sauvegardées</p>
                 <div class="fav-list" id="favList"></div>
-            </div>
-        </section>
-
-        <!-- ===== DEPUIS UNE PHOTO ===== -->
-        <section id="image" class="section reveal">
-            <div class="section-head">
-                <p class="eyebrow" data-i18n="img.eyebrow"></p>
-                <h2 data-i18n-html="img.title"></h2>
-                <p class="story" data-i18n="img.sub"></p>
-            </div>
-
-            <div class="img-layout">
-                <div class="img-left">
-                    <div class="dropzone" id="dropzone">
-                        <canvas id="imgCanvas" hidden></canvas>
-                        <div class="drop-empty" id="dropEmpty">
-                            <span class="drop-icon" aria-hidden="true">✿</span>
-                            <p data-i18n="img.drop"></p>
-                            <p class="small-muted" data-i18n="img.empty"></p>
-                        </div>
-                        <span class="pick-dot" id="pickDot" hidden></span>
-                    </div>
-                    <input type="file" id="fileInput" accept="image/*" hidden>
-                    <div class="img-actions">
-                        <button type="button" class="btn btn-primary btn-sm" id="chooseBtn" data-i18n="img.choose"></button>
-                        <button type="button" class="btn btn-ghost btn-sm" id="sampleBtn" data-i18n="img.sample"></button>
-                    </div>
-                    <p class="tip center" data-i18n="img.tip"></p>
-                </div>
-
-                <div class="panel img-controls">
-                    <h3 data-i18n="img.tune"></h3>
-                    <div class="slider"><label for="imgCount"><span data-i18n="img.count"></span><output id="imgCountOut"></output></label>
-                        <input type="range" id="imgCount" min="3" max="8" step="1" value="5"></div>
-                    <div id="imgTuner"></div>
-                    <button type="button" class="btn btn-ghost btn-sm" id="imgReset" data-i18n="tune.reset"></button>
-                </div>
-            </div>
-
-            <div class="stage-bar">
-                <span></span>
-                <div class="tools">
-                    <button type="button" class="btn btn-ghost btn-sm" data-act="copy" data-target="image" data-i18n="act.copyHex"></button>
-                    <button type="button" class="btn btn-ghost btn-sm" data-act="css" data-target="image" data-i18n="act.copyCss"></button>
-                    <button type="button" class="btn btn-ghost btn-sm" data-act="link" data-target="image" data-i18n="act.link"></button>
-                    <button type="button" class="btn btn-ghost btn-sm" data-act="edit" data-target="image" data-i18n="act.edit"></button>
-                    <button type="button" class="btn btn-primary btn-sm" data-act="card" data-target="image" data-i18n="act.card"></button>
-                </div>
-            </div>
-
-            <div class="bands" id="imgBands"></div>
-        </section>
-
-        <!-- ===== À PROPOS ===== -->
-        <section id="about" class="section reveal">
-            <div class="section-head">
-                <p class="eyebrow" data-i18n="about.eyebrow"></p>
-                <h2 data-i18n-html="about.title"></h2>
-                <p class="story" data-i18n="about.sub"></p>
-            </div>
-
-            <h3 class="h-md center-text" data-i18n="about.how"></h3>
-            <div class="steps">
-                <div class="step"><span class="num">01</span><h4 data-i18n="about.s1.t"></h4><p data-i18n="about.s1.d"></p></div>
-                <div class="step"><span class="num">02</span><h4 data-i18n="about.s2.t"></h4><p data-i18n="about.s2.d"></p></div>
-                <div class="step"><span class="num">03</span><h4 data-i18n="about.s3.t"></h4><p data-i18n="about.s3.d"></p></div>
-                <div class="step"><span class="num">04</span><h4 data-i18n="about.s4.t"></h4><p data-i18n="about.s4.d"></p></div>
-            </div>
-
-            <div class="two-col about-cols">
-                <div class="panel">
-                    <h3 data-i18n="about.feat"></h3>
-                    <ul class="feat-list">
-                        <li data-i18n="about.f1"></li><li data-i18n="about.f2"></li><li data-i18n="about.f3"></li>
-                        <li data-i18n="about.f4"></li><li data-i18n="about.f5"></li><li data-i18n="about.f6"></li>
-                    </ul>
-                </div>
-                <div class="panel privacy">
-                    <h3 data-i18n="about.priv"></h3>
-                    <p data-i18n="about.priv.text"></p>
-                    <a class="btn btn-ghost btn-sm" href="https://www.pinterest.com/" target="_blank" rel="noopener" data-i18n="about.follow"></a>
-                </div>
-            </div>
-
-            <h3 class="h-md center-text" data-i18n="about.faq"></h3>
-            <div class="faq">
-                <details><summary data-i18n="about.q1"></summary><p data-i18n="about.a1"></p></details>
-                <details><summary data-i18n="about.q2"></summary><p data-i18n="about.a2"></p></details>
-                <details><summary data-i18n="about.q3"></summary><p data-i18n="about.a3"></p></details>
-                <details><summary data-i18n="about.q4"></summary><p data-i18n="about.a4"></p></details>
-                <details><summary data-i18n="about.q5"></summary><p data-i18n="about.a5"></p></details>
             </div>
         </section>
 
@@ -335,41 +155,11 @@
 
     <footer>
         <p class="footer-brand">TC·S — BOTANICAL STUDIO</p>
-        <p><span data-i18n-html="footer.line"></span> · © <span id="year">2026</span></p>
+        <p>Curated colors &amp; visual moods · Inspired by nature · © <span id="year">2026</span></p>
     </footer>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    <!-- ===== STUDIO DE CARTES ===== -->
-    <div class="modal" id="cardModal" hidden role="dialog" aria-modal="true" aria-labelledby="cardHeading">
-        <div class="modal-box">
-            <button type="button" class="modal-close" id="cardClose" aria-label="Close">×</button>
-            <div class="modal-preview"><canvas id="cardCanvas"></canvas></div>
-            <div class="modal-side">
-                <h3 id="cardHeading" data-i18n="card.title"></h3>
-
-                <label class="field">
-                    <span data-i18n="card.name"></span>
-                    <input type="text" id="cardName" maxlength="40" autocomplete="off">
-                </label>
-
-                <div class="field">
-                    <span data-i18n="card.style"></span>
-                    <div class="chips" id="cardStyles" role="group"></div>
-                </div>
-
-                <div class="field">
-                    <span data-i18n="card.format"></span>
-                    <div class="chips" id="cardFormats" role="group"></div>
-                </div>
-
-                <button type="button" class="btn btn-primary" id="cardDownload" data-i18n="card.download"></button>
-            </div>
-        </div>
-    </div>
-
-    <script src="data.js"></script>
-    <script src="lang.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
