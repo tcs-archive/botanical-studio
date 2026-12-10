@@ -9,7 +9,7 @@
 
 const CONFIG = {
     brand: "TC·S  |  BOTANICAL STUDIO",   // en-tête des cartes téléchargées
-    footer: "THE COLOR ARCHIVE  ·  @tcsis_s", // bas des cartes téléchargées
+    footer: "PINTEREST @Siss_s  ·  INSTAGRAM @tcsis_s", // bas des cartes téléchargées
     maxColors: 8
 };
 

@@ -764,3 +764,9 @@ footer { margin-top: 90px; padding: 44px 24px 56px; text-align: center; border-t
     * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
     .reveal { opacity: 1; transform: none; }
 }
+
+/* Réseaux sociaux */
+.social-row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.8rem}
+.footer-social{margin:.4rem 0}
+.footer-social a{color:inherit;text-decoration:underline;text-underline-offset:3px;opacity:.85}
+.footer-social a:hover{opacity:1}
