@@ -170,16 +170,27 @@ function tuneHex(hex, tune) {
     return rgbToHex(c.r + w * 34, c.g + w * 6, c.b - w * 34);
 }
 
-/* Nom le plus proche dans la bibliothèque */
-const LIB_RGB = LIBRARY.map((c) => ({ c, rgb: hexToRgb(c.hex) }));
+/* Nom le plus proche dans la bibliothèque
+   La comparaison se fait en CIELAB (proche de la vision humaine) */
+function hexToLab(hex) {
+    const c = hexToRgb(hex);
+    const lin = (v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+    const r = lin(c.r), g = lin(c.g), b = lin(c.b);
+    const x = (r * 0.4124 + g * 0.3576 + b * 0.1805) / 0.95047;
+    const y = (r * 0.2126 + g * 0.7152 + b * 0.0722);
+    const z = (r * 0.0193 + g * 0.1192 + b * 0.9505) / 1.08883;
+    const f = (v) => (v > 0.008856 ? Math.cbrt(v) : 7.787 * v + 16 / 116);
+    return [116 * f(y) - 16, 500 * (f(x) - f(y)), 200 * (f(y) - f(z))];
+}
+
+const LIB_LAB = LIBRARY.map((c) => ({ c, lab: hexToLab(c.hex) }));
 
 function nearestName(hex, used) {
-    const a = hexToRgb(hex);
+    const a = hexToLab(hex);
     let best = null, bd = Infinity;
-    for (const { c, rgb: b } of LIB_RGB) {
+    for (const { c, lab: b } of LIB_LAB) {
         if (used && used.has(c.name)) continue;
-        const rm = (a.r + b.r) / 2, dr = a.r - b.r, dg = a.g - b.g, db = a.b - b.b;
-        const d = (2 + rm / 256) * dr * dr + 4 * dg * dg + (2 + (255 - rm) / 256) * db * db;
+        const d = (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 + (a[2] - b[2]) ** 2;
         if (d < bd) { bd = d; best = c; }
     }
     if (best && used) used.add(best.name);
@@ -364,6 +375,7 @@ function renderBands(container, palette, opts = {}) {
         opts.pop = opts.pop !== false;
     }
     [...container.children].forEach((band, i) => paintBand(band, palette, i, opts));
+    if (container.dataset.mock) updateMock(container.dataset.mock, palette);
     if (opts.pop) {
         container.classList.remove("pop");
         void container.offsetWidth;
@@ -470,7 +482,7 @@ function showCollection(index, pop) {
     applyTheme(explore);
 }
 
-function updateSituation(palette) {
+function mockVars(palette) {
     const sorted = [...palette.colors].sort((a, b) => luminance(a.hex) - luminance(b.hex));
     const bg = sorted[0];
     const fg = sorted[sorted.length - 1];
@@ -486,6 +498,20 @@ function updateSituation(palette) {
         "--m-s1": s1.hex, "--m-s1-fg": textOn(s1.hex),
         "--m-s2": s2.hex, "--m-s2-fg": textOn(s2.hex)
     };
+    return { vars, bg, fg };
+}
+
+/* Mise en situation des palettes créées / extraites (prefix = "build" ou "photo") */
+function updateMock(prefix, palette) {
+    if (!palette.colors.length) return;
+    const { vars } = mockVars(palette);
+    $$(`#poster-${prefix}, #uimock-${prefix}`).forEach((el) => Object.entries(vars).forEach(([k, v]) => el.style.setProperty(k, v)));
+    const name = $(`#posterName-${prefix}`);
+    if (name) name.textContent = t(prefix === "build" ? "mock.mine" : "mock.photo");
+}
+
+function updateSituation(palette) {
+    const { vars, bg, fg } = mockVars(palette);
     $$("#poster, #uimock").forEach((el) => Object.entries(vars).forEach(([k, v]) => el.style.setProperty(k, v)));
     $("#posterName").textContent = palette.short || palette.title;
 
@@ -1060,9 +1086,11 @@ function renderImageBands(pop) {
         box.innerHTML = "";
         box._sig = "";
         box.hidden = true;
+        $("#photoMock").hidden = true;
         return;
     }
     box.hidden = false;
+    $("#photoMock").hidden = false;
     renderBands(box, imagePalette, { pop });
 }
 

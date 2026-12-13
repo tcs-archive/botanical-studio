@@ -169,7 +169,7 @@
             </div>
             <p class="tip center" data-i18n="create.tip"></p>
 
-            <div class="bands" id="buildBands"></div>
+            <div class="bands" id="buildBands" data-mock="build"></div>
 
             <div class="two-col">
                 <!-- Éditeur d'une couleur -->
@@ -234,6 +234,34 @@
                 </div>
             </div>
 
+            <div class="subhead">
+                <p class="eyebrow" data-i18n="sit.eyebrow"></p>
+                <h3 class="h-lg" data-i18n-html="sit.title"></h3>
+                <p class="story" data-i18n="sit.sub"></p>
+            </div>
+            <div class="situation-grid duo">
+                <figure class="poster mock" id="poster-build">
+                    <span class="poster-tag" data-i18n="poster.tag"></span>
+                    <div class="flower" aria-hidden="true">
+                        <span style="--i:0"></span><span style="--i:1"></span><span style="--i:2"></span>
+                        <span style="--i:3"></span><span style="--i:4"></span><span style="--i:5"></span>
+                        <b></b>
+                    </div>
+                    <figcaption>
+                        <span class="poster-title" data-i18n-html="poster.title"></span>
+                        <span class="poster-sub"><span id="posterName-build"></span></span>
+                    </figcaption>
+                </figure>
+                <div class="uimock mock" id="uimock-build">
+                    <div class="ui-top"><span class="ui-dot"></span><span class="ui-dot"></span><span class="ui-dot"></span></div>
+                    <p class="ui-kicker" data-i18n="mock.kicker"></p>
+                    <h3 data-i18n="mock.title"></h3>
+                    <p class="ui-text" data-i18n="mock.text"></p>
+                    <div class="ui-chips"><span data-i18n="mock.c1"></span><span data-i18n="mock.c2"></span><span data-i18n="mock.c3"></span></div>
+                    <button type="button" class="ui-btn" tabindex="-1" data-i18n="mock.btn"></button>
+                </div>
+            </div>
+
             <div class="favs" id="favsBox" hidden>
                 <p class="eyebrow" data-i18n="favs.title"></p>
                 <div class="fav-list" id="favList"></div>
@@ -287,7 +315,37 @@
                 </div>
             </div>
 
-            <div class="bands" id="imgBands"></div>
+            <div class="bands" id="imgBands" data-mock="photo"></div>
+
+            <div id="photoMock" hidden>
+            <div class="subhead">
+                <p class="eyebrow" data-i18n="sit.eyebrow"></p>
+                <h3 class="h-lg" data-i18n-html="sit.title"></h3>
+                <p class="story" data-i18n="sit.sub"></p>
+            </div>
+            <div class="situation-grid duo">
+                <figure class="poster mock" id="poster-photo">
+                    <span class="poster-tag" data-i18n="poster.tag"></span>
+                    <div class="flower" aria-hidden="true">
+                        <span style="--i:0"></span><span style="--i:1"></span><span style="--i:2"></span>
+                        <span style="--i:3"></span><span style="--i:4"></span><span style="--i:5"></span>
+                        <b></b>
+                    </div>
+                    <figcaption>
+                        <span class="poster-title" data-i18n-html="poster.title"></span>
+                        <span class="poster-sub"><span id="posterName-photo"></span></span>
+                    </figcaption>
+                </figure>
+                <div class="uimock mock" id="uimock-photo">
+                    <div class="ui-top"><span class="ui-dot"></span><span class="ui-dot"></span><span class="ui-dot"></span></div>
+                    <p class="ui-kicker" data-i18n="mock.kicker"></p>
+                    <h3 data-i18n="mock.title"></h3>
+                    <p class="ui-text" data-i18n="mock.text"></p>
+                    <div class="ui-chips"><span data-i18n="mock.c1"></span><span data-i18n="mock.c2"></span><span data-i18n="mock.c3"></span></div>
+                    <button type="button" class="ui-btn" tabindex="-1" data-i18n="mock.btn"></button>
+                </div>
+            </div>
+            </div>
         </section>
 
         <!-- ===== À PROPOS ===== -->

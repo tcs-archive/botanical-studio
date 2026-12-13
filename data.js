@@ -128,13 +128,84 @@ const LIBRARY = [
     ["Hydrangea", "#7E9CD6", "blue"], ["Sea Glass", "#8FC1C0", "blue"], ["Sky Petal", "#A8D0E6", "blue"],
     ["Pearl Foam", "#E6EEF0", "blue"],
     // neutral
-    ["Ink Black", "#14101A", "neutral"], ["Soft Charcoal", "#2B2830", "neutral"], ["Espresso", "#3B2A24", "neutral"],
-    ["Charcoal Olive", "#4F4D43", "neutral"], ["Walnut", "#5C4033", "neutral"], ["Mocha", "#8A6A58", "neutral"],
+    ["Ink Black", "#14101A", "neutral"], ["Soft Charcoal", "#2B2830", "neutral"], ["Espresso", "#3B2A24", "brown"],
+    ["Charcoal Olive", "#4F4D43", "neutral"], ["Walnut", "#5C4033", "brown"], ["Mocha", "#8A6A58", "brown"],
     ["Stone Gray", "#8E8A86", "neutral"], ["Warm Sand", "#D8C3A5", "neutral"], ["Birch Bark", "#D9D2BE", "neutral"],
-    ["Linen", "#EFE6DA", "neutral"], ["Bone", "#F5F0E8", "neutral"]
+    ["Linen", "#EFE6DA", "neutral"], ["Bone", "#F5F0E8", "neutral"],
+    // + purple (nouvelles couleurs)
+    ["Lavender Field", "#A894C9", "purple"], ["Lilac Whisper", "#E3D8F0", "purple"], ["Periwinkle", "#8E92D6", "purple"],
+    ["Violet Velvet", "#4B2C6B", "purple"], ["Royal Amethyst", "#6B3FA0", "purple"], ["Thistle", "#C9B3D1", "purple"],
+    ["Pale Orchid", "#E6D3E8", "purple"], ["Plum Wine", "#5B1F43", "purple"], ["Ultraviolet", "#4A3A8C", "purple"],
+    ["Lavender Gray", "#A9A1B5", "purple"], ["Twilight Violet", "#5D4A7E", "purple"], ["Sweet Pea", "#9F7FBF", "purple"],
+    ["Crocus", "#7F5FB5", "purple"], ["Violet Mist", "#CFC4E0", "purple"], ["Grape Soda", "#7A3E9D", "purple"],
+    ["Purple Haze", "#7D6B9E", "purple"], ["Mulled Wine", "#4E2A3F", "purple"], ["Lavender Ash", "#8E8498", "purple"],
+    ["Heather", "#A08DB0", "purple"], ["Plum Dust", "#7B5C80", "purple"],
+    // + pink (nouvelles couleurs)
+    ["Cherry Blossom", "#F7C8D8", "pink"], ["Bubblegum", "#F59BBB", "pink"], ["Flamingo", "#F28DA6", "pink"],
+    ["Raspberry Sorbet", "#D6336C", "pink"], ["Watermelon", "#EF6F8A", "pink"], ["Candy Floss", "#F9B8D2", "pink"],
+    ["Begonia", "#E8607F", "pink"], ["Rose Madder", "#B0405F", "pink"], ["Dusty Pink", "#CDA0A8", "pink"],
+    ["Peony Pink", "#E4739C", "pink"], ["Orchid Pink", "#E8B4CB", "pink"], ["Berry Smoothie", "#A64B6B", "pink"],
+    ["Wine Rose", "#8C2F52", "pink"], ["Magenta Ink", "#9C1F6A", "pink"], ["Strawberry Milk", "#F6B1BD", "pink"],
+    ["Azalea", "#D9608A", "pink"], ["Pomegranate Pink", "#C74B6B", "pink"], ["Cerise", "#DE3163", "pink"],
+    // + red (nouvelles couleurs)
+    ["Crimson", "#B3122C", "red"], ["Scarlet", "#E02A2A", "red"], ["Cherry", "#C21E3A", "red"],
+    ["Brick", "#9E3B33", "red"], ["Mahogany", "#5E2420", "red"], ["Oxblood", "#4A0F17", "red"],
+    ["Ruby", "#9F1239", "red"], ["Coral Red", "#EF5B4B", "red"], ["Tomato", "#E5483A", "red"],
+    ["Paprika", "#B83A2A", "red"], ["Chili", "#C22F22", "red"], ["Wine Dregs", "#5A1A28", "red"],
+    ["Carmine", "#8F1D2C", "red"], ["Red Clay", "#A35244", "red"], ["Ember", "#C8412B", "red"],
+    ["Cayenne", "#A02C1F", "red"], ["Lipstick", "#BD2A4A", "red"], ["Strawberry", "#D93F4F", "red"],
+    // + orange (nouvelles couleurs)
+    ["Pumpkin", "#E27A2B", "orange"], ["Marigold", "#F2A233", "orange"], ["Copper", "#B26A3A", "orange"],
+    ["Burnt Orange", "#CC5500", "orange"], ["Papaya", "#F7A072", "orange"], ["Salmon", "#F08A6C", "orange"],
+    ["Sunset", "#F2884B", "orange"], ["Cantaloupe", "#F7B27B", "orange"], ["Coral", "#F4845F", "orange"],
+    ["Rust", "#A5522D", "orange"], ["Caramel", "#B9773E", "orange"], ["Butterscotch", "#D99A4E", "orange"],
+    ["Ginger", "#C47F3B", "orange"], ["Creamsicle", "#F8C19A", "orange"], ["Peach Fuzz", "#F9D2B2", "orange"],
+    ["Mango", "#F5A93B", "orange"], ["Persimmon", "#D9631E", "orange"], ["Honey Amber", "#D8913A", "orange"],
+    ["Apricot Nectar", "#F3B88A", "orange"],
+    // + yellow (nouvelles couleurs)
+    ["Daffodil", "#F9D648", "yellow"], ["Custard", "#F5E3A0", "yellow"], ["Honeycomb", "#E6B64A", "yellow"],
+    ["Straw", "#E2CC84", "yellow"], ["Banana Cream", "#F8EAAA", "yellow"], ["Goldenrod", "#D9A441", "yellow"],
+    ["Maize", "#F2D16B", "yellow"], ["Citron", "#D8D45A", "yellow"], ["Chartreuse", "#C9D641", "yellow"],
+    ["Pollen", "#EFD25B", "yellow"], ["Mustard Seed", "#C9A227", "yellow"], ["Ochre", "#BE8F2C", "yellow"],
+    ["Sunbeam", "#FBD95B", "yellow"], ["Gold Leaf", "#D4AF37", "yellow"], ["Antique Gold", "#B8963F", "yellow"],
+    ["Olive Gold", "#A89A3E", "yellow"],
+    // + green (nouvelles couleurs)
+    ["Forest", "#1E4D2B", "green"], ["Emerald Isle", "#1F8A5B", "green"], ["Sage Leaf", "#8FA68A", "green"],
+    ["Pistachio", "#B8D8A0", "green"], ["Spring Bud", "#A8D672", "green"], ["Lime Zest", "#A6CE39", "green"],
+    ["Clover", "#3E7C3F", "green"], ["Ivy", "#3B5D3A", "green"], ["Matcha", "#9DB36A", "green"],
+    ["Celadon", "#ACE1AF", "green"], ["Seafoam", "#93D3B8", "green"], ["Pear", "#C5D86D", "green"],
+    ["Kelly Green", "#3FA34D", "green"], ["Bamboo", "#8DA05C", "green"], ["Juniper", "#4B6B58", "green"],
+    ["Cactus", "#5F7A56", "green"], ["Artichoke", "#8B9A6B", "green"], ["Avocado", "#6B7B3A", "green"],
+    ["Fern Frost", "#CFE3C6", "green"], ["Thyme", "#6E7F5F", "green"], ["Rosemary", "#55694F", "green"],
+    ["Laurel", "#7A8F5E", "green"], ["Willow", "#9CAE8B", "green"], ["Pea Shoot", "#BCD58A", "green"],
+    ["Mint Leaf", "#8FD6A8", "green"], ["Wasabi", "#A8BF5F", "green"],
+    // + blue (nouvelles couleurs)
+    ["Cobalt", "#2F5BB7", "blue"], ["Sapphire", "#1E3F8F", "blue"], ["Powder Blue", "#BFD8EC", "blue"],
+    ["Baby Blue", "#CFE4F5", "blue"], ["Denim", "#3F5F8F", "blue"], ["Steel Blue", "#5A7FA3", "blue"],
+    ["Slate Blue", "#5B6E91", "blue"], ["Dusk Blue", "#46567A", "blue"], ["Ocean Deep", "#0F3B5C", "blue"],
+    ["Azure Sky", "#3B9AE1", "blue"], ["Cerulean", "#2A7FB8", "blue"], ["Peacock", "#1B7A8A", "blue"],
+    ["Aqua Mist", "#BFE6E6", "blue"], ["Storm Cloud", "#6F7F8F", "blue"], ["Harbor Gray", "#8CA0AE", "blue"],
+    ["Indigo", "#3A3F8F", "blue"], ["Mineral Blue", "#5F8FA8", "blue"], ["Teal Ink", "#0F4C54", "blue"],
+    ["Blue Spruce", "#3F6F73", "blue"], ["Caribbean", "#1FA7B5", "blue"], ["Cyan Mist", "#9ADBE0", "blue"],
+    ["Moonlit Sea", "#2B5A7A", "blue"], ["Blueberry", "#3D4F8C", "blue"], ["Tidal Pool", "#4DB6AC", "blue"],
+    // + brown (nouvelles couleurs)
+    ["Chestnut", "#6B3E2E", "brown"], ["Cocoa Bean", "#4A2C21", "brown"], ["Hazelnut", "#A3724A", "brown"],
+    ["Latte", "#C8A98B", "brown"], ["Cappuccino", "#B08F76", "brown"], ["Tobacco", "#7B5230", "brown"],
+    ["Cinnamon Stick", "#9C5B3A", "brown"], ["Umber", "#635147", "brown"], ["Sepia", "#704214", "brown"],
+    ["Toffee", "#B07A4E", "brown"], ["Pecan", "#8A5A3C", "brown"], ["Driftwood", "#AF9B86", "brown"],
+    ["Taupe", "#8B7D72", "brown"], ["Mushroom", "#B7A99A", "brown"], ["Biscuit", "#E3CDA8", "brown"],
+    ["Camel", "#C19A6B", "brown"], ["Khaki Dust", "#C3B091", "brown"], ["Dark Roast", "#2F1E17", "brown"],
+    ["Truffle", "#4E3B33", "brown"], ["Clay Pot", "#A86B4E", "brown"], ["Burlap", "#B49A78", "brown"],
+    ["Almond", "#E4CFB4", "brown"],
+    // + neutral (nouvelles couleurs)
+    ["Graphite", "#3A3A3F", "neutral"], ["Slate", "#5A6068", "neutral"], ["Ash", "#B5B1AC", "neutral"],
+    ["Fog", "#D5D5D3", "neutral"], ["Cloud", "#F3F4F6", "neutral"], ["Silver Birch", "#C8C5BD", "neutral"],
+    ["Pebble", "#A59F96", "neutral"], ["Smoke", "#6E6A6C", "neutral"], ["Iron", "#48464B", "neutral"],
+    ["Oatmeal", "#E2D9C8", "neutral"], ["Greige", "#B9AFA2", "neutral"], ["Dove", "#9A9AA0", "neutral"],
+    ["Parchment", "#EADFC8", "neutral"]
 ].map(([name, hex, family]) => ({ name, hex, family }));
 
-const FAMILIES = ["purple", "pink", "red", "orange", "yellow", "green", "blue", "neutral"];
+const FAMILIES = ["purple", "pink", "red", "orange", "yellow", "green", "blue", "brown", "neutral"];
 
 /* ---------- Ambiances du générateur ----------
    Chaque ambiance = 5 emplacements [teinte, saturation, clarté] */

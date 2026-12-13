@@ -770,3 +770,8 @@ footer { margin-top: 90px; padding: 44px 24px 56px; text-align: center; border-t
 .footer-social{margin:.4rem 0}
 .footer-social a{color:inherit;text-decoration:underline;text-underline-offset:3px;opacity:.85}
 .footer-social a:hover{opacity:1}
+
+/* Mise en situation (créateur / photo) */
+.situation-grid.duo { grid-template-columns: 1fr 1fr; margin-top: 8px; }
+#photoMock .subhead, #create .subhead { margin-top: 48px; }
+@media (max-width: 740px) { .situation-grid.duo { grid-template-columns: 1fr; } }
